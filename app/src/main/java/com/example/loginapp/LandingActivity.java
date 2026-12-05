@@ -22,7 +22,9 @@ public class LandingActivity extends AppCompatActivity {
 
         View.OnClickListener soon = v ->
                 Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show();
-        findViewById(R.id.cardTasks).setOnClickListener(soon);
+        findViewById(R.id.cardTasks).setOnClickListener(v -> {
+            startActivity(new Intent(LandingActivity.this, TasksActivity.class));
+        });
         findViewById(R.id.cardMessages).setOnClickListener(soon);
         findViewById(R.id.cardSettings).setOnClickListener(soon);
     }
